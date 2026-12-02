@@ -107,7 +107,7 @@ def reply(g):
  return {"game":g["game"],"move":m if m in moves else moves[0]}
 
 def run():
- u=urlsplit(os.getenv("GAME_SERVER_URL") or os.getenv("GAME_URL") or os.environ["SERVER_URL"])
+ u=urlsplit(os.getenv("MAKEFUN_ENV_URL") or os.getenv("GAME_SERVER_URL") or os.getenv("GAME_URL") or os.environ["SERVER_URL"])
  c=(http.client.HTTPSConnection if u.scheme=="https" else http.client.HTTPConnection)(u.netloc)
  def post(route,data=None):
   c.request("POST",u.path.rstrip("/")+route,json.dumps(data or {}),{"Content-Type":"application/json"})
